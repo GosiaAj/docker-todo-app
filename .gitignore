@@ -1,0 +1,17 @@
+# Node
+node_modules/
+dist/
+.vite/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# Docker/Baza danych
+postgres_data/
+
+# Systemowe
+.DS_Store
+Thumbs.db

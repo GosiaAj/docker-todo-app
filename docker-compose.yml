@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+#nasza baza danych
+  db:
+    image: postgres:15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: todo_db
+    ports:
+      - "5432:5432"
+  #backend z fastapi
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://user:pass@db/todo_db
+    depends_on:
+      - db
+    #odświeżanie kodu bez przebudowywania strony
+    volumes:
+      - ./backend:/app
+  #frontend z vue
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    #odświeżanie kodu bez przebudowywania strony
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+volumes:
+    postgres_data:
